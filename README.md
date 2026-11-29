@@ -70,6 +70,54 @@ landing-bang-olufsen/
 
 Контент на 1260 має ширину 1020px (`--container-max-width`), далі сторінка центрується. Параметри сітки задані в `abstracts/_tokens.scss` (map `$layout`), виводяться в `:root` як CSS custom properties (`--grid-columns`, `--grid-gutter`, `--container-padding`) і змінюються на брейкпоінтах 744 і 1260 (mobile first, лише `min-width`). Сітку реалізують утиліти layout `.l-container` і `.l-grid`.
 
+### Блок `.l-grid`
+
+Сітка — окремий перевикористовуваний layout-блок на CSS Grid: `grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr))`, `column-gap: var(--grid-gutter)`. Поля та `max-width` дає міксин `page-width` (його ж використовує `.l-container` для контенту без сітки).
+
+```pug
+section.recommended
+  .l-grid.recommended__grid
+    h2.recommended__title ...
+    article.product-card.recommended__item ...
+```
+
+### Розміщення по колонках
+
+Елементи не мають ширин у пікселях: їх розміщує **батьківський блок** через мікс (`product-card recommended__item`) міксином `columns($base, $md, $lg)`:
+
+```scss
+.recommended__item {
+  @include columns(span 2, span 6, span 4); // 320 / 744 / 1260
+}
+```
+
+Значення звірені з фреймами Figma (Bose відрізняється, правильним є макет B&O):
+
+| Елемент                             | 320 (2 кол.) | 744 (6 кол.) | 1260 (12 кол.) |
+| ----------------------------------- | ------------ | ------------ | -------------- |
+| Заголовок секції                    | 2            | 5            | 6              |
+| Заголовок hero                      | 2            | 4            | 5              |
+| Картка товару (`recommended__item`) | 2            | 6            | 4 (×3 в ряд)   |
+| Фото категорії (`categories__item`) | 1 + 1        | 3 + 3        | 6 + 6          |
+| Кнопка «View all»                   | 2            | 6            | 4              |
+| Заголовок «Timeless»                | 2            | 1–3          | 1–6            |
+| Текст «Timeless»                    | 2 (під ним)  | 4–6          | 8–12           |
+| Форма                               | 2            | 6            | 1–6            |
+| Контакти                            | 2            | 4            | 8–12           |
+
+У B&O галерея категорій симетрична (половини ряду), на відміну від асиметричної 8 + 4 / 4 + 8 у Bose.
+
+### Повноширинні елементи
+
+Hero та банер «Timeless» лежать у `<main>` поза сіткою (`.l-bleed`, `width: 100%`) і виходять на всю ширину viewport. Їхній текст усередині знову вирівнюється за власним `.l-grid`.
+
+### Режим налагодження сітки
+
+- Одна сітка: `<div class="l-grid l-grid--debug">`.
+- Усі сітки сторінки: `<body class="has-grid-debug">` (клас можна додати в DevTools).
+
+Колонки підсвічуються через `repeating-linear-gradient`; для звірки з макетом на 320 / 744 / 1260 колонки мають збігатися з фреймами Grid у Figma.
+
 ## Дизайн-токени
 
 Усі токени зібрані в `src/styles/abstracts/_tokens.scss` як SCSS map-и та автоматично перетворюються на CSS custom properties в `base/_root.scss`.
