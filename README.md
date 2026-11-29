@@ -1,17 +1,64 @@
 # Bang & Olufsen Landing
 
-Адаптивний лендінг за макетом Figma «v2 B&O» (320 / 744 / 1260). Збірка: Vite + Pug + SCSS, без JavaScript.
+Адаптивний лендінг за макетом Figma «v2 B&O» у трьох ширинах (320, 744, 1260). Збірка на Vite, Pug і SCSS, без JavaScript і без сторонніх UI-бібліотек.
+
+**Демо:** - (in the process)
+
+**Макет:** https://www.figma.com/design/xIVUXiPZ3hdpEFiIC0qbTL/BOSE-New-Version?node-id=6817-211&p=f&t=OKli5OWkTVukRhfU-0
+
+## Вимоги до середовища
+
+- Node.js LTS (не нижче 20)
+- npm
 
 ## Команди
 
 | Команда           | Що робить                                                        |
 | ----------------- | ---------------------------------------------------------------- |
-| `npm install`     | встановлює залежності                                            |
+| `npm install`     | встановлює залежності та налаштовує husky                        |
 | `npm run dev`     | запускає dev-сервер Vite                                         |
 | `npm run build`   | збирає сайт у `dist/`                                            |
 | `npm run preview` | локально показує зібраний `dist/`                                |
 | `npm run images`  | генерує AVIF, WebP і JPEG з `images-src/` у `src/assets/images/` |
-| `npm run lint`    | Stylelint + Prettier                                             |
+| `npm run format`  | форматує проєкт Prettier                                         |
+| `npm run lint`    | перевіряє SCSS (Stylelint) і форматування (Prettier)             |
+
+## Структура проєкту (in the process)
+
+```
+landing-bang-olufsen/
+├── .github/workflows/  # deploy.yml — публікація на GitHub Pages
+├── .husky/             # pre-commit: lint-staged
+├── images-src/         # вихідні зображення для npm run images
+├── scripts/            # images.mjs — генерація зображень (sharp)
+├── src/
+│   ├── assets/
+│   │   ├── icons/      # SVG: логотип, phone, burger, burger-hover, close
+│   │   └── images/     # AVIF, WebP, JPEG у кількох ширинах
+│   ├── components/     # Pug-блоки сторінки
+│   ├── data/           # дані (site та ін.)
+│   ├── includes/       # meta, fonts
+│   ├── layouts/        # main.pug — базовий макет
+│   ├── mixins/         # Pug-міксини
+│   ├── pages/          # index.pug
+│   └── styles/         # SCSS-архітектура
+├── .browserslistrc
+├── .prettierrc
+├── .stylelintrc.json
+├── postcss.config.js
+└── vite.config.js
+```
+
+## Робочий процес і інструменти
+
+- **Vite + Pug (vituum)** — збирання сторінки з шаблонів, dev-сервер із HMR.
+- **SCSS** — препроцесор стилів, лише `@use` / `@forward`.
+- **PostCSS + Autoprefixer + Browserslist** — вендорні префікси за `.browserslistrc`.
+- **sharp** — оптимізація зображень: AVIF, WebP і JPEG-fallback, кілька ширин з урахуванням 2x.
+- **Prettier** (з плагіном для Pug) і **Stylelint** (`stylelint-config-standard-scss`) — єдиний стиль коду; Stylelint додатково перевіряє, що кожен клас відповідає БЕМ.
+- **husky + lint-staged** — перед кожним комітом перевіряються і форматуються змінені файли.
+- Повідомлення комітів — за [Conventional Commits](https://www.conventionalcommits.org/uk/v1.0.0/) (`feat:`, `fix:`, `style:`, `docs:`, `chore:`).
+- Без JavaScript: у `dist/index.html` немає власних скриптів. Меню та стани елементів реалізовані засобами HTML і CSS.
 
 ## Модульна сітка
 
@@ -21,52 +68,91 @@
 | 744    | 6       | 80px    | 24px   | 72px   |
 | 1260   | 12      | 63px    | 24px   | 120px  |
 
-Контент на 1260 — 1020px (`--container-max-width`). Значення живуть у `abstracts/_tokens.scss` (map `$layout`) і виводяться в `:root` як CSS custom properties.
+Контент на 1260 має ширину 1020px (`--container-max-width`), далі сторінка центрується. Параметри сітки задані в `abstracts/_tokens.scss` (map `$layout`), виводяться в `:root` як CSS custom properties (`--grid-columns`, `--grid-gutter`, `--container-padding`) і змінюються на брейкпоінтах 744 і 1260 (mobile first, лише `min-width`). Сітку реалізують утиліти layout `.l-container` і `.l-grid`.
 
 ## Дизайн-токени
 
-Усі токени — у `src/styles/abstracts/_tokens.scss`: кольори (`$colors`), шрифт Manrope 400/700 (`$fonts`), радіуси (`$radii`), адаптивні розміри (`$layout`), брейкпоінти 744 / 1260 (`_breakpoints.scss`). Значення з позначкою (?) звіряються в Figma Inspect.
+Усі токени зібрані в `src/styles/abstracts/_tokens.scss` як SCSS map-и та автоматично перетворюються на CSS custom properties в `base/_root.scss`.
+
+**Кольори**
+
+| Токен                 | Значення  | Призначення                                     |
+| --------------------- | --------- | ----------------------------------------------- |
+| `--color-ink`         | `#1b2129` | основний текст, заголовки, кнопка hover/pressed |
+| `--color-accent`      | `#f98921` | кнопка default                                  |
+| `--color-surface`     | `#f9f9f9` | фон полів і фото-плиток                         |
+| `--color-cream`       | `#fcfaef` | фон блока «Timeless…»                           |
+| `--color-placeholder` | `#7e7e83` | placeholder у полях                             |
+| `--color-label`       | `#9393a3` | підписи в контактах                             |
+| `--color-contact`     | `#191919` | значення в контактах                            |
+| `--color-white`       | `#fff`    | фон сторінки, текст на темному                  |
+
+**Типографіка** — гарнітура Manrope, накреслення 400 і 700, `font-display: swap`.
+
+| Роль             | Розмір (320 / 744 / 1260) | Накреслення | Міжряддя | Letter-spacing |
+| ---------------- | ------------------------- | ----------- | -------- | -------------- |
+| Заголовок hero   | 36 / 48 / 56px            | 700         | 1        | —              |
+| Заголовок секції | 32 / 40 / 48px            | 700         | 48px     | —              |
+| Підзаголовок     | 24px                      | 700         | 1.4      | —              |
+| Назва товару     | 18px                      | 700         | 1.4      | —              |
+| Основний текст   | 16px                      | 400         | 1.4      | 0.15px         |
+| Ціна, кнопка     | 16px                      | 700         | 1.4      | —              |
+| Поля, підписи    | 14px                      | 400         | 1.4      | 0.15px         |
+
+**Інше**
+
+- Радіуси: кнопки та поля — 8px (`--radius-control`), фото товарів — 4px (`--radius-card`).
+- Висота шапки: 72px (320), 96px (744, 1260).
+- Розмір іконок: 24px (320), 32px (744, 1260).
+- Брейкпоінти: 744px (`md`), 1260px (`lg`).
 
 ## Методологія: BEM + SMACSS
 
-Стилі розкладені за категоріями SMACSS, класи іменуються за BEM (`block__element--modifier`, перевіряє Stylelint):
+Стилі розкладені за категоріями SMACSS, а імена класів — за БЕМ (`block__element--modifier`).
 
-| SMACSS    | Папка                | Приклади                                 |
+| SMACSS    | Папка                | Що містить                               |
 | --------- | -------------------- | ---------------------------------------- |
-| Base      | `styles/base/`       | `:root`-токени, reset, типографіка       |
+| Base      | `styles/base/`       | `:root`-токени, reset, типографія        |
 | Layout    | `styles/layout/`     | `.l-container`, `.l-grid` (префікс `l-`) |
-| Module    | `styles/components/` | BEM-блоки (нижче)                        |
-| State     | `styles/state/`      | `.is-open`, `.is-active`                 |
+| Module    | `styles/components/` | БЕМ-блоки (нижче)                        |
+| State     | `styles/state/`      | `.is-open`, `.is-active` та інші стани   |
 | Utilities | `styles/utilities/`  | `.visually-hidden`                       |
+
+Порядок підключення в `main.scss` відповідає каскаду: base → layout → components → state → utilities.
 
 ## Декомпозиція на БЕМ-блоки
 
-- `header` — `__logo`, `__actions`; містить `icon-button` (телефон, бургер)
-- `icon-button` — `--phone` (номер з'являється при hover), `--burger`, `--close`
-- `menu` — оверлей: `__list`, `__item`, `__link`, `__phone`, `__cta`
-- `hero` — `__image`, `__title`
-- `section-title` — заголовок секції (Recommended, Contact us тощо)
-- `product-card` — `__image`, `__name`, `__text`, `__price` (3 однакові картки)
-- `category` — `__image` (×2), `__title` (Portable speakers, Earphones, Smart Home)
-- `button` — `--primary`; стани default / hover / pressed
-- `feature` — блок «Timeless…»: фон, `__title`, `__text`
-- `form` — `__field`, `__submit`
-- `field` — `--textarea`; стани default / hover / focus / filled
-- `contacts` — `__item`, `__label`, `__value`
-- `picture` — обгортка адаптивного зображення (AVIF / WebP / JPEG)
+- `header` — шапка: `__logo`, `__actions`
+- `icon-button` — кнопка-іконка: `--phone` (при hover показує номер), `--burger`, `--close`
+- `menu` — оверлей-меню: `__list`, `__item`, `__link`, `__phone`, `__cta`
+- `hero` — перший екран: `__image`, `__title`
+- `section-title` — заголовок секції (Recommended, Sound. Vision. It's your pick., Contact us)
+- `product-card` — картка товару: `__image`, `__name`, `__text`, `__price` (три однакові картки)
+- `category` — категорія з двома фото: `__image`, `__title` (Portable speakers, Earphones, Smart Home)
+- `button` — кнопка: `--primary`; стани default / hover / pressed через `:hover` і `:active`
+- `feature` — блок «Timeless, for 50 years and counting»: `__image`, `__title`, `__text`
+- `form` — форма зворотного зв'язку: `__field`, `__submit`
+- `field` — поле вводу: `--textarea`; стани default / hover / focus / filled
+- `contacts` — контакти: `__item`, `__label`, `__value` (телефон, email, адреса)
+- `picture` — адаптивне зображення (AVIF, WebP, JPEG-fallback)
+  Елементи, однакові за виглядом, оформлені як один блок із модифікаторами, а не як окремі блоки.
 
-Однакові за виглядом елементи — один блок із модифікаторами, а не окремі блоки.
+## Архітектура Pug
 
-## Структура
+- `layouts/main.pug` — базовий макет із блоками `meta`, `title`, `styles`, `content`. Сторінка `pages/index.pug` успадковує його через `extends`, додає SEO та Open Graph теги через `append meta`, а preload шрифту — через `prepend styles`.
+- Секції сторінки — окремі файли в `components/`, підключені через `include`.
+- Повторюваний вміст (товари, категорії, пункти меню, контакти) лежить у `data/` і виводиться через `each`.
+- Міксини в `mixins/`: `+picture` генерує `<picture>` з AVIF, WebP і JPEG-fallback та `loading="lazy"` для всіх зображень, крім першого екрана.
 
-```
-src/
-├── assets/{images,icons}/  # зображення (після npm run images), SVG
-├── components/             # Pug-блоки
-├── data/                   # дані (site, ...)
-├── includes/               # meta, fonts
-├── layouts/main.pug
-├── mixins/                 # +picture, ...
-├── pages/index.pug
-└── styles/{base,layout,components,state,utilities,abstracts}/
-```
+## Зображення та ресурси
+
+- Іконки та логотип — SVG, оптимізовані через svgo, лежать у `src/assets/icons/`. Hover-стан бургера реалізовано стилями, якщо це можливо.
+- Фото кладуться в `images-src/`, далі `npm run images` створює AVIF, WebP та JPEG у ширинах з урахуванням 2x.
+- Кадрування за правилами з фреймів Image logic макета (FILL WIDTH, FILL HEIGHT, CENTRED VERTICALLY, BLOCK SIZE) реалізоване через `object-fit` та `object-position`.
+
+## Перевірка якості
+
+- Валідність HTML: [validator.w3.org](https://validator.w3.org/)
+- Продуктивність, доступність, SEO: Lighthouse (Chrome DevTools)
+- Відповідність макету: порівняння на ширинах 320, 744 і 1260
+- Без JavaScript: у `dist/index.html` немає тегів `<script>`
