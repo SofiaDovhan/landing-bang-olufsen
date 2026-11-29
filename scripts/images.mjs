@@ -5,8 +5,20 @@ import sharp from 'sharp';
 const SRC_DIR = 'images-src';
 const OUT_DIR = 'src/assets/images';
 
-// Ширини з урахуванням 2x для макета 1260. ratio: null — зберегти пропорції оригіналу,
-// число — кадрувати до width * ratio (fit: cover). Префікс = початок імені файлу.
+const RENAME = {
+  img1: 'hero-main',
+  img2: 'product-a5',
+  img3: 'product-hx',
+  img4: 'product-theatre',
+  img5: 'speakers-1',
+  img6: 'speakers-2',
+  img7: 'earphones-1',
+  img8: 'earphones-2',
+  img9: 'smart-home-1',
+  img10: 'smart-home-2',
+  img11: 'feature-timeless',
+};
+
 const PROFILES = [
   { prefix: 'hero-', widths: [640, 1280, 2520], ratio: null },
   { prefix: 'feature-', widths: [640, 1280, 2520], ratio: null },
@@ -30,7 +42,8 @@ if (files.length === 0) {
 await mkdir(OUT_DIR, { recursive: true });
 
 for (const file of files) {
-  const name = path.parse(file).name;
+  const base = path.parse(file).name;
+  const name = RENAME[base] ?? base;
   const profile = PROFILES.find((p) => name.startsWith(p.prefix));
   const input = path.join(SRC_DIR, file);
 
