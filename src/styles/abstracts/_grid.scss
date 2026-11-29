@@ -1,0 +1,28 @@
+@use 'breakpoints' as *;
+
+// Розміщення елемента по колонках сітки (mobile first).
+// @include columns(span 2, span 6, span 4)  -> 320: 2, 744: 6, 1260: 4 колонки
+// @include columns(span 2, 4 / span 3, 8 / span 5) -> початок / ширина в колонках
+@mixin columns($base, $md: $base, $lg: $md) {
+  grid-column: $base;
+
+  @if $md != $base {
+    @include mq(md) {
+      grid-column: $md;
+    }
+  }
+
+  @if $lg != $md {
+    @include mq(lg) {
+      grid-column: $lg;
+    }
+  }
+}
+
+// Ширина сторінки: поля за токенами, контент обмежено max-width
+@mixin page-width {
+  width: 100%;
+  max-width: calc(var(--container-max-width) + var(--container-padding) * 2);
+  margin-inline: auto;
+  padding-inline: var(--container-padding);
+}

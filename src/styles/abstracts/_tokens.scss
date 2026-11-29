@@ -55,6 +55,24 @@ $layout: (
     base: 24px,
     md: 32px,
   ),
+  section-gap: (
+    base: 64px,
+    md: 120px,
+  ),
+  hero-height: (
+    base: 568px,
+    md: 993px,
+    lg: 720px,
+  ),
+  feature-image-height: (
+    base: 200px,
+    md: 400px,
+    lg: 460px,
+  ),
+  feature-padding: (
+    base: 48px,
+    md: 120px,
+  ),
   fs-hero: (
     base: rem(36),
     md: rem(48),
@@ -69,4 +87,5 @@ $layout: (
 $z-index: (
   header: 100,
   menu: 200,
+  debug: 1000,
 );

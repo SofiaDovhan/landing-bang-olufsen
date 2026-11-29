@@ -1,7 +1,6 @@
-// Центрована колонка контенту: поля 20 / 72 / 120px, контент до 1020px
+@use '../abstracts' as *;
+
+// Центрована колонка для контенту без сітки (шапка, текстові блоки)
 .l-container {
-  width: 100%;
-  max-width: calc(var(--container-max-width) + var(--container-padding) * 2);
-  margin-inline: auto;
-  padding-inline: var(--container-padding);
+  @include page-width;
 }
