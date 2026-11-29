@@ -1,0 +1,46 @@
+@use '../abstracts' as *;
+
+// Поле вводу (макет Buttons & inputs): default / hover / focus / filled, textarea
+.field {
+  display: block;
+
+  &__label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--color-label);
+    font-size: rem(14);
+  }
+
+  &__control {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 16px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-control);
+    background-color: var(--color-surface);
+    color: var(--color-ink);
+    font-size: rem(14);
+
+    &::placeholder {
+      color: var(--color-placeholder);
+    }
+
+    // (?) hover / focus / filled звірити з Figma
+    &:not(:placeholder-shown) {
+      border-color: var(--color-label);
+    }
+
+    &:hover {
+      border-color: var(--color-placeholder);
+    }
+
+    &:focus-visible {
+      border-color: var(--color-ink);
+    }
+
+    &--textarea {
+      min-height: 148px;
+      resize: vertical;
+    }
+  }
+}

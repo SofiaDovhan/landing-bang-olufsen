@@ -1,0 +1,6 @@
+// Модульна сітка макета: 2 / 6 / 12 колонок, gutter 20 / 24 / 24
+.l-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+  column-gap: var(--grid-gutter);
+}

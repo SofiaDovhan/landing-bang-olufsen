@@ -1,0 +1,27 @@
+@use '../abstracts' as *;
+
+// Кнопка (макет Buttons & inputs): default / hover / pressed
+.button {
+  @include flex-center($inline: true);
+
+  min-height: 56px;
+  padding-inline: 32px;
+  border-radius: var(--radius-control);
+  background-color: var(--color-accent);
+  color: var(--color-white);
+  font-weight: 700;
+  font-size: rem(16);
+  line-height: 1.7;
+  user-select: none;
+  cursor: pointer;
+
+  // (?) кольори hover / pressed звірити з Figma
+  &:hover {
+    background-color: var(--color-ink);
+  }
+
+  &:active {
+    background-color: var(--color-ink);
+    opacity: 0.85;
+  }
+}

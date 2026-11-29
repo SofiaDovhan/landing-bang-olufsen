@@ -1,0 +1,9 @@
+@use 'sass:map';
+@use '../abstracts' as *;
+
+// Область шапки: висота й шар. Вміст шапки — модулі header-блоку.
+.l-header {
+  position: relative;
+  z-index: map.get($z-index, header);
+  min-height: var(--header-height);
+}
