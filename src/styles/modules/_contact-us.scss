@@ -1,0 +1,30 @@
+@use '../abstracts' as *;
+
+// Секція «Contact us»: форма і контакти
+// 320: усе в 2 колонки; 744: форма 6, контакти 4; 1260: форма 1-6, контакти 8-12
+.contact-us {
+  padding-block: var(--section-gap);
+
+  &__grid {
+    row-gap: 40px;
+  }
+
+  &__title {
+    @include columns(span 2, span 5, span 6);
+  }
+
+  &__form {
+    @include columns(span 2, span 6, span 6);
+
+    display: grid;
+    row-gap: 16px;
+  }
+
+  &__submit {
+    margin-top: 16px;
+  }
+
+  &__info {
+    @include columns(span 2, span 4, 8 / span 5);
+  }
+}

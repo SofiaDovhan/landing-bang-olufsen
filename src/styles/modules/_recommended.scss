@@ -1,0 +1,23 @@
+@use '../abstracts' as *;
+
+// Секція «Recommended»: заголовок + 3 картки
+// 320: картка 2 колонки; 744: 6 колонок (на всю сітку); 1260: 4 з 12
+.recommended {
+  padding-top: var(--section-gap);
+
+  &__grid {
+    row-gap: 40px;
+
+    @include mq(md) {
+      row-gap: 56px;
+    }
+  }
+
+  &__title {
+    @include columns(span 2, span 5, span 6);
+  }
+
+  &__item {
+    @include columns(span 2, span 6, span 4);
+  }
+}

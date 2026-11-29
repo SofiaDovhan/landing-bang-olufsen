@@ -1,0 +1,21 @@
+// Фото категорії; пропорції за макетом: 1:1 (320), 288x184 (744), 498x324 (1260)
+@use '../abstracts' as *;
+
+.category {
+  &__image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    border-radius: var(--radius-card);
+    background-color: var(--color-surface);
+    object-fit: cover;
+
+    @include mq(md) {
+      aspect-ratio: 288 / 184;
+    }
+
+    @include mq(lg) {
+      aspect-ratio: 498 / 324;
+    }
+  }
+}

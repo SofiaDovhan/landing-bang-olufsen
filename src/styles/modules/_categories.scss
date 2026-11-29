@@ -1,0 +1,36 @@
+@use '../abstracts' as *;
+
+// Галерея категорій: у макеті B&O фото завжди дві половини ряду
+// 320: 1 + 1 з 2; 744: 3 + 3 з 6; 1260: 6 + 6 з 12
+.categories {
+  padding-top: var(--section-gap);
+
+  &__grid {
+    row-gap: 16px;
+  }
+
+  &__title {
+    @include columns(span 2, span 5, span 6);
+
+    margin-bottom: 24px;
+  }
+
+  &__item {
+    @include columns(span 1, span 3, span 6);
+  }
+
+  &__caption {
+    grid-column: 1 / -1;
+    margin-bottom: 24px;
+    font-weight: 700;
+    font-size: rem(24);
+
+    @include mq(md) {
+      margin-bottom: 40px;
+    }
+  }
+
+  &__more {
+    @include columns(span 2, span 6, span 4);
+  }
+}

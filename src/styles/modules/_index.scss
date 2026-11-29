@@ -1,4 +1,12 @@
-// Один BEM-блок = один partial. Порядок: від простих до складених
+// Один BEM-блок = один partial. Спочатку прості блоки, потім секції, що розміщують їх у сітці
 @forward 'button';
 @forward 'field';
 @forward 'section-title';
+@forward 'contacts';
+@forward 'product-card';
+@forward 'category';
+@forward 'hero';
+@forward 'recommended';
+@forward 'categories';
+@forward 'feature';
+@forward 'contact-us';

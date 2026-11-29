@@ -1,0 +1,30 @@
+@use '../abstracts' as *;
+
+// Картка товару: фото, назва, опис, ціна
+.product-card {
+  display: block;
+
+  &__image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    border-radius: var(--radius-card);
+    background-color: var(--color-surface);
+    object-fit: cover;
+  }
+
+  &__name {
+    margin-top: 24px;
+    font-weight: 700;
+    font-size: rem(18);
+  }
+
+  &__text {
+    margin-top: 8px;
+  }
+
+  &__price {
+    margin-top: 12px;
+    font-weight: 700;
+  }
+}
