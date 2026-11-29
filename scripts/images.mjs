@@ -1,0 +1,56 @@
+import { mkdir, readdir } from 'node:fs/promises';
+import path from 'node:path';
+import sharp from 'sharp';
+
+const SRC_DIR = 'images-src';
+const OUT_DIR = 'src/assets/images';
+
+// Ширини з урахуванням 2x для макета 1260. ratio: null — зберегти пропорції оригіналу,
+// число — кадрувати до width * ratio (fit: cover). Префікс = початок імені файлу.
+const PROFILES = [
+  { prefix: 'hero-', widths: [640, 1280, 2520], ratio: null },
+  { prefix: 'feature-', widths: [640, 1280, 2520], ratio: null },
+  { prefix: 'product-', widths: [324, 648, 1200], ratio: 1 },
+  { prefix: '', widths: [498, 996, 1200], ratio: 0.65 },
+];
+
+const FORMATS = {
+  avif: (img) => img.avif({ quality: 50 }),
+  webp: (img) => img.webp({ quality: 75 }),
+  jpg: (img) => img.flatten({ background: '#ffffff' }).jpeg({ quality: 80, mozjpeg: true }),
+};
+
+const files = (await readdir(SRC_DIR)).filter((f) => /\.(png|jpe?g|webp|tiff?)$/i.test(f));
+
+if (files.length === 0) {
+  console.error(`У папці ${SRC_DIR}/ немає зображень`);
+  process.exit(1);
+}
+
+await mkdir(OUT_DIR, { recursive: true });
+
+for (const file of files) {
+  const name = path.parse(file).name;
+  const profile = PROFILES.find((p) => name.startsWith(p.prefix));
+  const input = path.join(SRC_DIR, file);
+
+  const { width: srcWidth } = await sharp(input).metadata();
+  const maxWidth = Math.max(...profile.widths);
+
+  if (srcWidth < maxWidth) {
+    console.warn(`! ${file}: ширина ${srcWidth}px менша за ${maxWidth}px, версію буде збільшено`);
+  }
+
+  for (const width of profile.widths) {
+    for (const [ext, encode] of Object.entries(FORMATS)) {
+      const resize = profile.ratio
+        ? { width, height: Math.round(width * profile.ratio), fit: 'cover' }
+        : { width };
+      const image = sharp(input).rotate().resize(resize);
+
+      await encode(image).toFile(path.join(OUT_DIR, `${name}-${width}.${ext}`));
+    }
+  }
+
+  console.log(`✓ ${file}`);
+}

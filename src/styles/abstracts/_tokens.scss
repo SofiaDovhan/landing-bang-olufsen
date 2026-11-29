@@ -1,0 +1,72 @@
+@use 'functions' as *;
+
+// Джерело: Figma "v2 B&O" (фрейми 320 / 744 / 1260). Значення з позначкою (?) звірити в Inspect.
+
+// Кольори -> --color-<name>
+$colors: (
+  'ink': #1b2129,
+  'accent': #f98921,
+  'surface': #f9f9f9,
+  'cream': #fcfaef,
+  'placeholder': #7e7e83,
+  'label': #9393a3,
+  'contact': #191919,
+  'white': #fff,
+);
+
+// Шрифти -> --font-<name>
+$fonts: (
+  manrope: (
+    'Manrope',
+    sans-serif,
+  ),
+);
+
+// Радіуси -> --radius-<name>
+$radii: (
+  card: 4px,
+  control: 8px,
+);
+
+// Адаптивні розміри -> --<name>. Ключі: base (320) + md (744) / lg (1260)
+$layout: (
+  header-height: (
+    base: 72px,
+    md: 96px,
+  ),
+  grid-columns: (
+    base: 2,
+    md: 6,
+    lg: 12,
+  ),
+  grid-gutter: (
+    base: 20px,
+    md: 24px,
+  ),
+  container-padding: (
+    base: 20px,
+    md: 72px,
+    lg: 120px,
+  ),
+  container-max-width: (
+    base: 1020px,
+  ),
+  icon-size: (
+    base: 24px,
+    md: 32px,
+  ),
+  fs-hero: (
+    base: rem(36),
+    md: rem(48),
+    lg: rem(56),
+  ),
+  fs-title: (
+    base: rem(32),
+    md: rem(40),
+    lg: rem(48),
+  ),
+);
+$z-index: (
+  header: 100,
+  menu: 200,
+);
