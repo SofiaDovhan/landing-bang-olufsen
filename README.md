@@ -41,7 +41,7 @@ landing-bang-olufsen/
 │   ├── layouts/        # main.pug — базовий макет
 │   ├── mixins/         # Pug-міксини
 │   ├── pages/          # index.pug
-│   └── styles/         # SCSS-архітектура
+│   └── styles/         # SCSS-архітектура (див. «Архітектура стилів»)
 ├── .browserslistrc
 ├── .prettierrc
 ├── .stylelintrc.json
@@ -106,19 +106,50 @@ landing-bang-olufsen/
 - Розмір іконок: 24px (320), 32px (744, 1260).
 - Брейкпоінти: 744px (`md`), 1260px (`lg`).
 
-## Методологія: BEM + SMACSS
+## Архітектура стилів
 
-Стилі розкладені за категоріями SMACSS, а імена класів — за БЕМ (`block__element--modifier`).
+Іменування класів — **BEM**, організація файлів і порядок каскаду — **SMACSS**. Один BEM-блок — один SCSS-partial.
 
-| SMACSS    | Папка                | Що містить                               |
-| --------- | -------------------- | ---------------------------------------- |
-| Base      | `styles/base/`       | `:root`-токени, reset, типографія        |
-| Layout    | `styles/layout/`     | `.l-container`, `.l-grid` (префікс `l-`) |
-| Module    | `styles/components/` | БЕМ-блоки (нижче)                        |
-| State     | `styles/state/`      | `.is-open`, `.is-active` та інші стани   |
-| Utilities | `styles/utilities/`  | `.visually-hidden`                       |
+```
+src/styles/
+├── abstracts/   # змінні, map-и токенів, функції, міксини — CSS не генерують
+├── base/        # reset, html, body, типографіка (лише селектори елементів)
+├── layout/      # l-container, l-grid, l-header, l-footer — великі області сторінки
+├── modules/     # BEM-блоки: button, field, section-title, product-card, ...
+├── state/       # is-visually-hidden, is-hidden, ... — глобальні стани
+├── theme/       # :root — токени як CSS custom properties, кольорові теми
+└── main.scss    # єдина точка входу
+```
 
-Порядок підключення в `main.scss` відповідає каскаду: base → layout → components → state → utilities.
+### Правила іменування
+
+| Що              | Формат                                   | Приклад                       |
+| --------------- | ---------------------------------------- | ----------------------------- |
+| Блок            | `block`                                  | `.product-card`               |
+| Елемент         | `block__element`                         | `.product-card__price`        |
+| Модифікатор     | `block--modifier`, `block__el--modifier` | `.field__control--textarea`   |
+| Layout (SMACSS) | префікс `l-`                             | `.l-container`, `.l-grid`     |
+| Стан (SMACSS)   | префікс `is-` / `has-`                   | `.is-hidden`, `.menu.is-open` |
+
+Назви — малими літерами, слова через дефіс. Іменування перевіряє Stylelint (`selector-class-pattern`), який приймає БЕМ, `l-*` та `is-*` / `has-*`.
+
+### Порядок каскаду
+
+`base → layout → modules → state → theme` (порядок `@use` у `main.scss`):
+
+1. **base** — найнижча специфічність: стилі елементів (`html`, `body`, `a`, `img`). Жодного класу.
+2. **layout** — розмітка сторінки: контейнер, сітка, шапка, підвал.
+3. **modules** — самодостатні BEM-блоки. Блок не залежить від місця, де він стоїть.
+4. **state** — стани мають перевизначати модулі, тому йдуть після них. Стани, що стосуються лише одного модуля, описуємо в самому модулі (`.menu.is-open`), глобальні — у `state/`.
+5. **theme** — токени як CSS custom properties та кольорові теми.
+
+### Загальні правила
+
+- Жодних `id` у селекторах, жодних селекторів за тегами всередині блоків (`.card h3`), вкладеність не більше 3, без `!important`.
+- У `base/` немає класів.
+- Блок не задає власних зовнішніх відступів і позиціонування: це робить батьківський блок через мікс (`class="product-card recommended__item"`).
+- Значення (кольори, шрифти, відступи, радіуси) беруться з токенів `abstracts/_tokens.scss`, а не пишуться вручну.
+- Перевірка: `npm run lint` (Stylelint з правилами `selector-class-pattern`, `selector-max-id`, `selector-max-type` для layout/modules/state, `selector-max-class` для base, `max-nesting-depth`, `declaration-no-important`).
 
 ## Декомпозиція на БЕМ-блоки
 
@@ -129,13 +160,14 @@ landing-bang-olufsen/
 - `section-title` — заголовок секції (Recommended, Sound. Vision. It's your pick., Contact us)
 - `product-card` — картка товару: `__image`, `__name`, `__text`, `__price` (три однакові картки)
 - `category` — категорія з двома фото: `__image`, `__title` (Portable speakers, Earphones, Smart Home)
-- `button` — кнопка: `--primary`; стани default / hover / pressed через `:hover` і `:active`
+- `button` — кнопка; стани default / hover / pressed через `:hover` і `:active`
 - `feature` — блок «Timeless, for 50 years and counting»: `__image`, `__title`, `__text`
 - `form` — форма зворотного зв'язку: `__field`, `__submit`
-- `field` — поле вводу: `--textarea`; стани default / hover / focus / filled
+- `field` — поле вводу: `__label`, `__control`, `__control--textarea`; стани default / hover / focus / filled
 - `contacts` — контакти: `__item`, `__label`, `__value` (телефон, email, адреса)
 - `picture` — адаптивне зображення (AVIF, WebP, JPEG-fallback)
-  Елементи, однакові за виглядом, оформлені як один блок із модифікаторами, а не як окремі блоки.
+
+Елементи, однакові за виглядом, оформлені як один блок із модифікаторами, а не як окремі блоки.
 
 ## Архітектура Pug
 
