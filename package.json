@@ -8,6 +8,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "images": "node scripts/images.mjs",
+    "icons": "node scripts/sprite.mjs",
     "format": "prettier --write .",
     "lint": "npm run lint:styles && npm run lint:format",
     "lint:styles": "stylelint \"src/**/*.scss\"",
