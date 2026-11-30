@@ -258,6 +258,42 @@ src/styles/
 
 На частині скриншотів не відображаються деякі фото (картки товарів і галерея категорій). Це не помилка верстки: усі зображення існують, мають правильні шляхи й коректно показуються на сторінці. Причина в тому, що на всіх зображеннях, окрім hero, стоїть `loading="lazy"` (правильна практика для швидкості сторінки), і знімок усієї сторінки робиться без прокручування, тож нижні фото в цей момент ще не завантажені. Положення та розміри блоків на накладанні від цього не залежать, бо для кожного фото зарезервовано місце заздалегідь (атрибути `width` / `height` та `aspect-ratio`).
 
+## Якість
+
+Перевірено опубліковану сторінку: https://sofiadovhan.github.io/landing-bang-olufsen/
+
+### W3C Validator
+
+Перевірка за адресою сторінки на [validator.w3.org](https://validator.w3.org/): **<0> помилок**, <N> попереджень.
+
+![Результат W3C Validator](docs/validator.png)
+
+Попереджень немає
+
+### PageSpeed Insights
+
+Перевірка на [pagespeed.web.dev](https://pagespeed.web.dev/) за адресою сторінки.
+
+| Показник       | Mobile | Desktop |
+| -------------- | ------ | ------- |
+| Performance    | <NN>   | <NN>    |
+| Accessibility  | <NN>   | <NN>    |
+| Best Practices | <NN>   | <NN>    |
+| SEO            | <NN>   | <NN>    |
+
+| Mobile                                                   | Desktop                                                    |
+| -------------------------------------------------------- | ---------------------------------------------------------- |
+| ![PageSpeed Insights, Mobile](docs/pagespeed-mobile.png) | ![PageSpeed Insights, Desktop](docs/pagespeed-desktop.png) |
+
+### Що зроблено для якості
+
+- **Зображення:** AVIF, WebP та JPEG-fallback через `<picture>`, кілька ширин у `srcset` з атрибутом `sizes`, `width` і `height` у кожного `<img>` (без стрибків макета, CLS).
+- **LCP:** hero-зображення має `fetchpriority="high"` і не має `loading="lazy"`; решта зображень завантажується відкладено (`loading="lazy"`, `decoding="async"`).
+- **Шрифти:** лише потрібні накреслення (Manrope 400 і 700, Inter 700), `display=swap`, `preconnect` до Google Fonts.
+- **Без JavaScript:** у `dist/index.html` немає власних скриптів; іконки — SVG-спрайт, меню — на чистому CSS.
+- **Семантика та доступність:** `lang="en"`, `<title>`, `meta description`, один `<h1>`, ієрархія заголовків, `alt` у зображень, `label` у кожного поля форми, `aria-label` у кнопках-іконках, видимий `:focus-visible`.
+- **Форма:** правильні `type`, `name`, `autocomplete`, `required`; валідація засобами HTML.
+
 ## Перевірка якості
 
 - Валідність HTML: [validator.w3.org](https://validator.w3.org/)
