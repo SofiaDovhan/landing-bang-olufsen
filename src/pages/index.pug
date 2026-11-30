@@ -13,6 +13,9 @@ block prepend styles
   link(rel='preload', as='style', href=site.fontsUrl)
 
 block content
+  include ../components/header
+  include ../components/menu
+
   main
     include ../components/hero
     include ../components/recommended
