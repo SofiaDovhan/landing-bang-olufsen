@@ -32,6 +32,8 @@ const FORMATS = {
   jpg: (img) => img.flatten({ background: '#ffffff' }).jpeg({ quality: 80, mozjpeg: true }),
 };
 
+await mkdir(SRC_DIR, { recursive: true });
+
 const files = (await readdir(SRC_DIR)).filter((f) => /\.(png|jpe?g|webp|tiff?)$/i.test(f));
 
 if (files.length === 0) {
@@ -65,5 +67,5 @@ for (const file of files) {
     }
   }
 
-  console.log(`✓ ${file}`);
+  console.log(`✓ ${file} -> ${name}`);
 }
