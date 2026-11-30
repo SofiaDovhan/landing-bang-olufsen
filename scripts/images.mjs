@@ -22,8 +22,8 @@ const RENAME = {
 const PROFILES = [
   { prefix: 'hero-', widths: [640, 1280, 2520], ratio: null },
   { prefix: 'feature-', widths: [640, 1280, 2520], ratio: null },
-  { prefix: 'product-', widths: [324, 648, 1200], ratio: 1 },
-  { prefix: '', widths: [498, 996, 1200], ratio: 0.65 },
+  { prefix: 'product-', widths: [324, 648, 1200], ratio: null },
+  { prefix: '', widths: [498, 996, 1200], ratio: null },
 ];
 
 const FORMATS = {
