@@ -2,7 +2,7 @@
 
 Адаптивний лендінг за макетом Figma «v2 B&O» у трьох ширинах (320, 744, 1260). Збірка на Vite, Pug і SCSS, без JavaScript і без сторонніх UI-бібліотек.
 
-**Демо:** -
+**Демо:** - (in the process)
 
 **Макет:** [Figma — BOSE New Version, сторінка v2 B&O](https://www.figma.com/design/xIVUXiPZ3hdpEFiIC0qbTL/BOSE-New-Version?node-id=6817-383&t=jOC5cAYocFZeRauq-0)
 
