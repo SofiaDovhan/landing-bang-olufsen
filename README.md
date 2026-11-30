@@ -2,9 +2,9 @@
 
 Адаптивний лендінг за макетом Figma «v2 B&O» у трьох ширинах (320, 744, 1260). Збірка на Vite, Pug і SCSS, без JavaScript і без сторонніх UI-бібліотек.
 
-**Демо:** - (in the process)
+**Демо:** -
 
-**Макет:** https://www.figma.com/design/xIVUXiPZ3hdpEFiIC0qbTL/BOSE-New-Version?node-id=6817-211&p=f&t=OKli5OWkTVukRhfU-0
+**Макет:** [Figma — BOSE New Version, сторінка v2 B&O](https://www.figma.com/design/xIVUXiPZ3hdpEFiIC0qbTL/BOSE-New-Version?node-id=6817-383&t=jOC5cAYocFZeRauq-0)
 
 ## Вимоги до середовища
 
@@ -13,17 +13,18 @@
 
 ## Команди
 
-| Команда           | Що робить                                                        |
-| ----------------- | ---------------------------------------------------------------- |
-| `npm install`     | встановлює залежності та налаштовує husky                        |
-| `npm run dev`     | запускає dev-сервер Vite                                         |
-| `npm run build`   | збирає сайт у `dist/`                                            |
-| `npm run preview` | локально показує зібраний `dist/`                                |
-| `npm run images`  | генерує AVIF, WebP і JPEG з `images-src/` у `src/assets/images/` |
-| `npm run format`  | форматує проєкт Prettier                                         |
-| `npm run lint`    | перевіряє SCSS (Stylelint) і форматування (Prettier)             |
+| Команда           | Що робить                                                            |
+| ----------------- | -------------------------------------------------------------------- |
+| `npm install`     | встановлює залежності та налаштовує husky                            |
+| `npm run dev`     | запускає dev-сервер Vite                                             |
+| `npm run build`   | збирає сайт у `dist/`                                                |
+| `npm run preview` | локально показує зібраний `dist/`                                    |
+| `npm run icons`   | збирає SVG-спрайт із `src/assets/icons/` у `src/includes/sprite.svg` |
+| `npm run images`  | генерує AVIF, WebP і JPEG з `images-src/` у `src/assets/images/`     |
+| `npm run format`  | форматує проєкт Prettier                                             |
+| `npm run lint`    | перевіряє SCSS (Stylelint) і форматування (Prettier)                 |
 
-## Структура проєкту (in the process)
+## Структура проєкту
 
 ```
 landing-bang-olufsen/
@@ -58,7 +59,7 @@ landing-bang-olufsen/
 - **Prettier** (з плагіном для Pug) і **Stylelint** (`stylelint-config-standard-scss`) — єдиний стиль коду; Stylelint додатково перевіряє, що кожен клас відповідає БЕМ.
 - **husky + lint-staged** — перед кожним комітом перевіряються і форматуються змінені файли.
 - Повідомлення комітів — за [Conventional Commits](https://www.conventionalcommits.org/uk/v1.0.0/) (`feat:`, `fix:`, `style:`, `docs:`, `chore:`).
-- Без JavaScript: у `dist/index.html` немає власних скриптів. Меню та стани елементів реалізовані засобами HTML і CSS.
+- Без JavaScript: у `dist/index.html` немає власних скриптів. Меню та стани елементів реалізовані засобами HTML і CSS: меню відкривається псевдокласом `:target` (`#menu`), закривається посиланням `#close` або переходом по пункту меню.
 
 ## Модульна сітка
 
@@ -68,7 +69,7 @@ landing-bang-olufsen/
 | 744    | 6       | 80px    | 24px   | 72px   |
 | 1260   | 12      | 63px    | 24px   | 120px  |
 
-Контент на 1260 має ширину 1020px (`--container-max-width`), далі сторінка центрується. Параметри сітки задані в `abstracts/_tokens.scss` (map `$layout`), виводяться в `:root` як CSS custom properties (`--grid-columns`, `--grid-gutter`, `--container-padding`) і змінюються на брейкпоінтах 744 і 1260 (mobile first, лише `min-width`). Сітку реалізують утиліти layout `.l-container` і `.l-grid`.
+Контент на 1260 має ширину 1020px (`--container-max-width`), далі сторінка центрується. Кількість колонок, gutter і поля задані токенами в `abstracts/_tokens.scss` (map `$layout`), виводяться в `:root` як CSS custom properties (`--grid-columns`, `--grid-gutter`, `--container-padding`) і змінюються на брейкпоінтах 744 і 1260 лише через міксин `mq()` (mobile first).
 
 ### Блок `.l-grid`
 
@@ -201,11 +202,13 @@ src/styles/
 
 ## Декомпозиція на БЕМ-блоки
 
-- `header` — шапка: `__logo`, `__actions`
-- `icon-button` — кнопка-іконка: `--phone` (при hover показує номер), `--burger`, `--close`
-- `menu` — оверлей-меню: `__list`, `__item`, `__link`, `__phone`, `__cta`
+- `logo` — логотип-посилання (`__image`), 152×16 на 320 і 228×24 на 744 / 1260
+- `header` — шапка (layout `l-header` + `l-bar`): `__logo`, `__actions`
+- `icon-button` — кнопка-іконка: `--phone` (при hover показує номер), `--burger` (при hover змінює іконку), `__icon`, `__icon--default`, `__icon--hover`, `__label`
+- `menu` — оверлей-меню без JS (через `:target`): `__grid`, `__body`, `__list`, `__link`, `__phone`, `__cta`
 - `hero` — перший екран: `__image`, `__title`
 - `section-title` — заголовок секції (Recommended, Sound. Vision. It's your pick., Contact us)
+- `recommended`, `categories`, `feature`, `contact-us` — секції: розміщують дочірні блоки по колонках сітки
 - `product-card` — картка товару: `__image`, `__name`, `__text`, `__price` (три однакові картки)
 - `category` — категорія з двома фото: `__image`, `__title` (Portable speakers, Earphones, Smart Home)
 - `button` — кнопка; стани default / hover / pressed через `:hover` і `:active`
@@ -226,9 +229,22 @@ src/styles/
 
 ## Зображення та ресурси
 
-- Іконки та логотип — SVG, оптимізовані через svgo, лежать у `src/assets/icons/`. Hover-стан бургера реалізовано стилями, якщо це можливо.
+- Іконки та логотип — SVG з Figma в `src/assets/icons/` (`logo`, `icon-phone`, `icon-burger`, `icon-burger-hover`, `icon-close`). `npm run icons` збирає їх у спрайт `src/includes/sprite.svg` і замінює кольори на `currentColor`; в розмітці вони підключаються через `<svg><use href="#icon-…"></use></svg>`, колір задається CSS.
 - Фото кладуться в `images-src/`, далі `npm run images` створює AVIF, WebP та JPEG у ширинах з урахуванням 2x.
-- Кадрування за правилами з фреймів Image logic макета (FILL WIDTH, FILL HEIGHT, CENTRED VERTICALLY, BLOCK SIZE) реалізоване через `object-fit` та `object-position`.
+- Hero та банер «Timeless» кадруються за фреймами Image logic: `object-fit: cover` + `object-position: center` (на 1260 — FILL WIDTH з центруванням по вертикалі, на 744 і 320 — FILL HEIGHT з центруванням по горизонталі; у макеті центр кадру збігається з центром фото). Висота блоків фіксована (hero 568 / 993 / 720px, банер 200 / 400 / 460px). Фоном через CSS зображення не підключаються, тому зберігаються `<picture>`, `srcset` і `alt`.
+
+## Стани та форма
+
+| Елемент         | default                              | hover                              | pressed / focus                      | інше                                |
+| --------------- | ------------------------------------ | ---------------------------------- | ------------------------------------ | ----------------------------------- |
+| Кнопка          | `#f98921`                            | `#1b2129`                          | `:active` `#010810`                  | текст білий, bold 16px              |
+| Поле вводу      | фон `#f9f9f9`, placeholder `#7e7e83` | рамка 1px `#dbdbdb`                | `:focus-visible` рамка 2px `#f98921` | заповнене: текст `#1b2129`          |
+| Телефон у шапці | іконка                               | з'являється номер зліва від іконки | `:focus-visible` те саме             | Inter Bold 12px, 2px letter-spacing |
+| Бургер          | burger                               | burger-hover                       | `:focus-visible` те саме             | у меню — іконка «закрити»           |
+
+Рамки полів зроблені через `inset box-shadow`, тому розміри не змінюються. Для решти інтерактивних елементів єдиний `:focus-visible`: контур 2px `#f98921` з відступом 2px (колір рамки focus у макеті).
+
+Форма контактів: кожне поле має `label` (візуально прихований), правильні `type`, `name`, `autocomplete` і `required`; валідація — засобами HTML, стилі помилки — `:user-invalid` (контур `#d4351c`; кольору помилки в макеті немає, обрано самостійно). Телефон і email — посилання `tel:` та `mailto:`.
 
 ## Перевірка якості
 
