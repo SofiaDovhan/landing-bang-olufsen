@@ -276,10 +276,10 @@ src/styles/
 
 | Показник       | Mobile | Desktop |
 | -------------- | ------ | ------- |
-| Performance    | <NN>   | <NN>    |
-| Accessibility  | <NN>   | <NN>    |
-| Best Practices | <NN>   | <NN>    |
-| SEO            | <NN>   | <NN>    |
+| Performance    | <96>   | <100>   |
+| Accessibility  | <95>   | <95>    |
+| Best Practices | <100>  | <100>   |
+| SEO            | <100>  | <100>   |
 
 | Mobile                                                   | Desktop                                                    |
 | -------------------------------------------------------- | ---------------------------------------------------------- |
