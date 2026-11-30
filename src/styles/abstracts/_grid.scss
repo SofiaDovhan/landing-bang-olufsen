@@ -19,6 +19,33 @@
   }
 }
 
+// Ширина N колонок сітки з урахуванням gutter
+@function span-width($n) {
+  $cols: var(--grid-columns);
+  $gap: var(--grid-gutter);
+  $col: calc((100% - #{$gap} * (#{$cols} - 1)) / #{$cols});
+
+  @return calc(#{$col} * #{$n} + #{$gap} * #{$n - 1});
+}
+
+// Заголовок на окремому ряду; текст обмежений N колонками (320 / 744 / 1260)
+@mixin row-title($base, $md: $base, $lg: $md) {
+  grid-column: 1 / -1;
+  max-width: span-width($base);
+
+  @if $md != $base {
+    @include mq(md) {
+      max-width: span-width($md);
+    }
+  }
+
+  @if $lg != $md {
+    @include mq(lg) {
+      max-width: span-width($lg);
+    }
+  }
+}
+
 // Ширина сторінки: поля за токенами, контент обмежено max-width
 @mixin page-width {
   width: 100%;

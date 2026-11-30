@@ -5,12 +5,15 @@
 // Кольори -> --color-<name>
 $colors: (
   'ink': #1b2129,
+  'ink-pressed': #010810,
   'accent': #f98921,
   'surface': #f9f9f9,
   'cream': #fcfaef,
   'placeholder': #7e7e83,
   'label': #9393a3,
   'contact': #191919,
+  'border': #dbdbdb,
+  'error': #d4351c,
   'white': #fff,
 );
 
@@ -18,6 +21,10 @@ $colors: (
 $fonts: (
   manrope: (
     'Manrope',
+    sans-serif,
+  ),
+  inter: (
+    'Inter',
     sans-serif,
   ),
 );
@@ -54,6 +61,10 @@ $layout: (
   icon-size: (
     base: 24px,
     md: 32px,
+  ),
+  logo-width: (
+    base: 152px,
+    md: 228px,
   ),
   section-gap: (
     base: 64px,
