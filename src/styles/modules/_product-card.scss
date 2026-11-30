@@ -21,6 +21,11 @@
 
   &__text {
     margin-top: 8px;
+    line-height: rem(22);
+
+    @include mq(lg) {
+      max-width: 280px;
+    }
   }
 
   &__price {

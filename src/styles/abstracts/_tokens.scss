@@ -1,7 +1,5 @@
 @use 'functions' as *;
 
-// Джерело: Figma "v2 B&O" (фрейми 320 / 744 / 1260). Значення з позначкою (?) звірити в Inspect.
-
 // Кольори -> --color-<name>
 $colors: (
   'ink': #1b2129,
@@ -67,6 +65,10 @@ $layout: (
     md: 228px,
   ),
   section-gap: (
+    base: 96px,
+    md: 120px,
+  ),
+  section-gap-tight: (
     base: 64px,
     md: 120px,
   ),

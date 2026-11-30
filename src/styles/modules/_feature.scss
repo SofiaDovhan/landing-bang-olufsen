@@ -29,5 +29,7 @@
 
   &__text {
     @include columns(span 2, 4 / span 3, 8 / span 5);
+
+    line-height: rem(22);
   }
 }
