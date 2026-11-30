@@ -10,9 +10,9 @@
   }
 
   &__title {
-    @include columns(span 2, span 5, span 6);
+    @include row-title(2, 5, 6);
 
-    margin-bottom: 24px;
+    margin-bottom: 40px;
   }
 
   &__item {

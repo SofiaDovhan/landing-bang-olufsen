@@ -7,10 +7,14 @@
 
   &__grid {
     row-gap: 40px;
+
+    @include mq(md) {
+      row-gap: 56px;
+    }
   }
 
   &__title {
-    @include columns(span 2, span 5, span 6);
+    @include row-title(2, 5, 6);
   }
 
   &__form {
