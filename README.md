@@ -28,26 +28,76 @@
 
 ```
 landing-bang-olufsen/
-├── .github/workflows/  # deploy.yml — публікація на GitHub Pages
-├── .husky/             # pre-commit: lint-staged
-├── images-src/         # вихідні зображення для npm run images
-├── scripts/            # images.mjs — генерація зображень (sharp)
+├── .github/
+│   └── workflows/
+│       └── deploy.yml          # збірка та публікація на GitHub Pages
+├── .husky/
+│   └── pre-commit              # запускає lint-staged перед комітом
+├── docs/                       # скриншоти для README
+│   ├── pixel-perfect-320.png
+│   ├── pixel-perfect-744.png
+│   ├── pixel-perfect-1260.png
+│   ├── validator.png
+│   ├── pagespeed-mobile.png
+│   └── pagespeed-desktop.png
+├── images-src/                 # вихідні фото з Figma (img1 … img11) для npm run images
+├── scripts/
+│   ├── images.mjs              # AVIF, WebP, JPEG у кількох ширинах (sharp)
+│   └── sprite.mjs              # збирає SVG-спрайт з src/assets/icons
 ├── src/
 │   ├── assets/
-│   │   ├── icons/      # SVG: логотип, phone, burger, burger-hover, close
-│   │   └── images/     # AVIF, WebP, JPEG у кількох ширинах
-│   ├── components/     # Pug-блоки сторінки
-│   ├── data/           # дані (site та ін.)
-│   ├── includes/       # meta, fonts
-│   ├── layouts/        # main.pug — базовий макет
-│   ├── mixins/         # Pug-міксини
-│   ├── pages/          # index.pug
-│   └── styles/         # SCSS-архітектура (див. «Архітектура стилів»)
-├── .browserslistrc
+│   │   ├── icons/              # SVG з Figma: logo, icon-phone, icon-burger,
+│   │   │                       #   icon-burger-hover, icon-close
+│   │   └── images/             # згенеровані зображення (hero-main, product-*,
+│   │                           #   speakers-*, earphones-*, smart-home-*, feature-timeless)
+│   ├── components/             # секції сторінки (Pug)
+│   │   ├── header.pug
+│   │   ├── menu.pug
+│   │   ├── hero.pug
+│   │   ├── recommended.pug
+│   │   ├── categories.pug
+│   │   ├── feature.pug
+│   │   └── contact-us.pug
+│   ├── data/                   # дані сторінки
+│   │   ├── index.pug           # підключає всі дані
+│   │   ├── site.pug            # назва, опис, контакти, шрифти
+│   │   ├── products.pug        # картки товарів і кадрування фото
+│   │   └── categories.pug      # категорії та кадрування фото
+│   ├── includes/
+│   │   ├── meta.pug            # charset, viewport
+│   │   ├── fonts.pug           # підключення шрифтів
+│   │   └── sprite.svg          # SVG-спрайт (генерується npm run icons)
+│   ├── layouts/
+│   │   └── main.pug            # базовий макет
+│   ├── mixins/
+│   │   ├── index.pug
+│   │   ├── picture.pug         # <picture>: AVIF, WebP, JPEG, srcset
+│   │   └── logo.pug            # логотип-посилання
+│   ├── pages/
+│   │   └── index.pug           # сторінка
+│   └── styles/                 # SCSS (див. «Архітектура стилів»)
+│       ├── abstracts/          # _tokens, _breakpoints, _grid, _mixins, _functions
+│       ├── base/               # _reset, _typography
+│       ├── layout/             # _container, _grid, _bleed, _bar, _header, _footer
+│       ├── modules/            # BEM-блоки: _button, _field, _section-title, _logo,
+│       │                       #   _icon-button, _header, _menu, _hero, _product-card,
+│       │                       #   _category, _contacts, _recommended, _categories,
+│       │                       #   _feature, _contact-us
+│       ├── state/              # _hidden, _visually-hidden
+│       ├── theme/              # _root (токени як CSS custom properties)
+│       └── main.scss           # точка входу
+├── .browserslistrc             # цільові браузери для Autoprefixer
+├── .gitignore
+├── .lintstagedrc.json          # що перевіряє lint-staged
+├── .prettierignore
 ├── .prettierrc
-├── .stylelintrc.json
-├── postcss.config.js
-└── vite.config.js
+├── .stylelintrc.json           # правила Stylelint (БЕМ, SMACSS)
+├── package.json
+├── package-lock.json
+├── postcss.config.js           # Autoprefixer
+├── README.md
+└── vite.config.js              # Vite + Pug (vituum)
+
 ```
 
 ## Робочий процес і інструменти
