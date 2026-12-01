@@ -1,6 +1,5 @@
 @use '../abstracts' as *;
 
-// Перший екран на всю ширину; заголовок вирівняний за сіткою
 .hero {
   position: relative;
   display: grid;
@@ -32,5 +31,6 @@
     font-weight: 700;
     font-size: var(--fs-hero);
     line-height: 1;
+    text-wrap: wrap;
   }
 }

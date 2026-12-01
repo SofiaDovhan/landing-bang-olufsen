@@ -2,7 +2,7 @@ section#recommended.recommended(aria-labelledby='recommended-title')
   .l-grid.recommended__grid
     h2#recommended-title.section-title.recommended__title Recommended
     each product in products
-      article.product-card.recommended__item
+      article.product-card.recommended__item(class={ 'product-card--tall': product.tall })
         .product-card__media
           +picture(product.image, product.name, {
             widths: [324, 648, 1200],

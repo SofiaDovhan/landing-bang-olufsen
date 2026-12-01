@@ -11,7 +11,11 @@
     width: 100%;
     height: var(--feature-image-height);
     object-fit: cover;
-    object-position: center;
+    object-position: 50% 70%;
+
+    @include mq(md) {
+      object-position: 50% 60%;
+    }
   }
 
   &__body {

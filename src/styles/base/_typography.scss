@@ -14,3 +14,9 @@ body {
   color: var(--color-ink);
   background-color: var(--color-white);
 }
+
+h1,
+h2,
+h3 {
+  text-wrap: wrap;
+}

@@ -39,4 +39,8 @@ section#contact.contact-us(aria-labelledby='contact-title')
         a.contacts__value(href=`mailto:${site.email}`)= site.email
       .contacts__item
         span.contacts__label Address
-        span.contacts__value= site.address
+        span.contacts__value
+          each line, i in site.addressLines
+            if i
+              br
+            = line

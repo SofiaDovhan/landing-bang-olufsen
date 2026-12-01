@@ -35,6 +35,10 @@
     }
   }
 
+  &--tall &__text {
+    min-height: rem(66);
+  }
+
   &__price {
     margin-top: 12px;
     font-weight: 700;
